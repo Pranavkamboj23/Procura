@@ -7,7 +7,6 @@ import pytest
 
 from app.ingestion.parser import DoclingPDFParser
 
-
 SAMPLE_PDF = Path("data/samples/sample_tender.pdf")
 
 

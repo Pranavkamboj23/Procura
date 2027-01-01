@@ -1,4 +1,3 @@
-
 """PDF document parsing using IBM Docling."""
 
 from dataclasses import dataclass
@@ -21,6 +20,10 @@ class ParsedElement:
     text: str
     page_numbers: tuple[int, ...]
     level: int | None = None
+    label: str | None = None
+    reference: str | None = None
+    parent_reference: str | None = None
+    index: int | None = None
 
 
 @dataclass(frozen=True)
@@ -67,10 +70,45 @@ class DoclingPDFParser:
             elements: list[ParsedElement] = []
 
             for item, level in document.iterate_items():
+
                 page_numbers = tuple(
-                    sorted({provenance.page_no for provenance in item.prov})
+                    sorted(
+                        {
+                            provenance.page_no
+                            for provenance in item.prov
+                        }
+                    )
                 )
 
+                # Preserve Docling structural references.
+                reference = getattr(item, "self_ref", None)
+
+                parent = getattr(item, "parent", None)
+
+                parent_reference = (
+                    getattr(parent, "cref", None)
+                    if parent is not None
+                    else None
+                )
+
+                raw_label = getattr(item, "label", None)
+
+                label = (
+                    getattr(raw_label, "value", str(raw_label))
+                    if raw_label is not None
+                    else None
+                )
+
+                # Extract numeric index from the Docling reference.
+                index = None
+
+                if reference:
+                    last_segment = reference.rsplit("/", 1)[-1]
+
+                    if last_segment.isdigit():
+                        index = int(last_segment)
+
+                # Extract text elements.
                 if isinstance(item, TextItem):
                     text = item.text.strip()
 
@@ -81,11 +119,18 @@ class DoclingPDFParser:
                                 text=text,
                                 page_numbers=page_numbers,
                                 level=level,
+                                label=label,
+                                reference=reference,
+                                parent_reference=parent_reference,
+                                index=index,
                             )
                         )
 
+                # Extract table elements.
                 elif isinstance(item, TableItem):
-                    table_markdown = item.export_to_markdown(doc=document).strip()
+                    table_markdown = (
+                        item.export_to_markdown(doc=document).strip()
+                    )
 
                     if table_markdown:
                         elements.append(
@@ -94,6 +139,10 @@ class DoclingPDFParser:
                                 text=table_markdown,
                                 page_numbers=page_numbers,
                                 level=level,
+                                label=label,
+                                reference=reference,
+                                parent_reference=parent_reference,
+                                index=index,
                             )
                         )
 
@@ -106,6 +155,7 @@ class DoclingPDFParser:
 
         except PDFParsingError:
             raise
+
         except Exception as exc:
             raise PDFParsingError(
                 f"Failed to parse PDF '{path.name}': {exc}"

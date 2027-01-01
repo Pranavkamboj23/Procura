@@ -35,7 +35,6 @@ Thumbs.db
 desktop.ini
 
 # Application data
-qdrant_data/
 chroma_data/
 storage/
 uploads/
@@ -55,3 +54,8 @@ evals/results/
 
 # Local tender test documents
 data/samples/*.pdf
+
+# Downloaded models and local vector database
+models/
+qdrant_data/
+
