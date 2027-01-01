@@ -1,0 +1,54 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Code quality
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Application data
+qdrant_data/
+chroma_data/
+storage/
+uploads/
+temp/
+tmp/
+
+# Model cache
+.cache/
+huggingface_cache/
+
+# Logs
+*.log
+logs/
+
+# Generated evaluation outputs
+evals/results/

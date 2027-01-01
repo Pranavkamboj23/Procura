@@ -1,0 +1,58 @@
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procura"
+version = "0.1.0"
+description = "Automated Public Procurement and Tender Compliance Engine"
+readme = "README.md"
+requires-python = ">=3.13.2,<3.14"
+
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.30,<1.0",
+    "pydantic>=2.9,<3.0",
+    "pydantic-settings>=2.5,<3.0",
+    "python-multipart>=0.0.9,<1.0",
+
+    "docling>=2.18.0,<3.0",
+
+    "qdrant-client>=1.12,<2.0",
+    "sentence-transformers>=3.3,<6.0",
+    "rank-bm25>=0.2.2,<1.0",
+    "flashrank>=0.2.10,<1.0",
+
+    "langgraph>=0.2,<2.0",
+    "langchain-google-genai>=2.0,<5.0",
+
+    "streamlit>=1.40,<2.0",
+
+    "pandas>=2.2,<4.0",
+    "openpyxl>=3.1,<4.0",
+
+    "python-dotenv>=1.0,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10.0",
+    "pytest-cov>=5.0,<8.0",
+    "ruff>=0.9,<1.0",
+]
+
+eval = [
+    "ragas>=0.2,<1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
